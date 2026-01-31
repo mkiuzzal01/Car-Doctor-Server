@@ -58,6 +58,19 @@ async function run() {
     const serviceCollection = client.db("Car-Doctor").collection("Services");
     const bookingCollection = client.db("Car-Doctor").collection("booking");
 
+    //Auth Related API
+    app.post('/jwt', async (req,res) => {
+      const user = req.body;
+      console.log(user);
+      const token = jwt.sign(user, process.env.ACCESS_TOKEN_SECRET, {expiresIn: '1h' });
+      res
+      .cookie('token', token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'strict',
+      })
+      .send({ success: true })
+    });
 
   } finally {
   }
