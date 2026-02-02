@@ -80,6 +80,13 @@ async function run() {
       .send({ success: true })
     })
 
+    //Car-Doctor related API
+    app.get("/Services",async (req, res) => {
+      const cursor = serviceCollection.find();
+      const result = await cursor.toArray();
+      res.send(result);
+    });
+
 
   } finally {
   }
