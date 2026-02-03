@@ -87,6 +87,16 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/Services/:id", async (req, res) => {
+      const id = req.params.id;
+      const query = { _id: new ObjectId(id) };
+      const options = {
+        projection: { title: 1, price: 1, img: 1 },
+      };
+      const result = await serviceCollection.findOne(query, options);
+      res.send(result);
+    });
+
 
   } finally {
   }
