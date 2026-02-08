@@ -112,6 +112,12 @@ async function run() {
       res.send(result);
     });
 
+    app.post("/Booking", async (req, res) => {
+      const bookingInfo = req.body;
+      const result = await bookingCollection.insertOne(bookingInfo);
+      res.send(result);
+    });
+
 
   } finally {
   }
