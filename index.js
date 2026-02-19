@@ -131,6 +131,12 @@ async function run() {
       res.send(result);
     });
 
+    app.delete("/Booking/:id", async (req, res) => {
+      const id = req.params.id;
+      const query = { _id: new ObjectId(id) };
+      const result = await bookingCollection.deleteOne(query);
+      res.send(result);
+    });
 
   } finally {
   }
