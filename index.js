@@ -1,3 +1,6 @@
+/**
+ * Car Doctor Express & MongoDB REST API Server.
+ */
 const express = require("express");
 const cors = require("cors");
 const jwt = require("jsonwebtoken");
@@ -15,7 +18,7 @@ app.use(
     credentials: true,
   })
 );
-app.use(express.json());
+app.use(express.json({ limit: "100kb" }));
 app.use(cookieParser());
 
 
