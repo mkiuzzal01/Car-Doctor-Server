@@ -26,22 +26,19 @@ app.use(cookieParser());
 // const logger = async (req,res,next)=>{
 //   console.log('called', req.host, req.originalUrl);
 // }
-const tokenVerify = async (req,res,next)=>{
+const tokenVerify = async (req, res, next) => {
   const token = req.cookies?.token;
-  console.log('value of token in middleware', token);
-  if(!token){
-    return res.status(401).send({message:'Unauthorize'})
+  if (!token) {
+    return res.status(401).send({ message: "Unauthorized access" });
   }
-  jwt.verify(token, process.env.ACCESS_TOKEN_SECRET, (err,decoded)=>{
-    if(err){
-      console.log(err);
-      return res.status(401).send({message:'Unauthorize'})
+  jwt.verify(token, process.env.ACCESS_TOKEN_SECRET, (err, decoded) => {
+    if (err) {
+      return res.status(401).send({ message: "Unauthorized access" });
     }
-    console.log('value in the token',decoded)
     req.user = decoded;
-    next()
-  })
-}
+    next();
+  });
+};
 const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASS}@cluster0.rbychrh.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
 
 // Create a MongoClient with a MongoClientOptions object to set the Stable API version
