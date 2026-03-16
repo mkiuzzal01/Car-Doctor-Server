@@ -39,6 +39,9 @@ const tokenVerify = async (req, res, next) => {
     next();
   });
 };
+if (!process.env.DB_USER || !process.env.DB_PASS || !process.env.ACCESS_TOKEN_SECRET) {
+  console.warn("Warning: DB_USER, DB_PASS, or ACCESS_TOKEN_SECRET environment variable is missing.");
+}
 const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASS}@cluster0.rbychrh.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
 
 // Create a MongoClient with a MongoClientOptions object to set the Stable API version
