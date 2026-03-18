@@ -62,17 +62,19 @@ async function run() {
     const bookingCollection = client.db("Car-Doctor").collection("booking");
 
     //Auth Related API
-    app.post('/jwt', async (req,res) => {
+    app.post('/jwt', async (req, res) => {
       const user = req.body;
-      console.log(user);
-      const token = jwt.sign(user, process.env.ACCESS_TOKEN_SECRET, {expiresIn: '1h' });
+      if (!user || !user.email) {
+        return res.status(400).send({ message: 'User email is required' });
+      }
+      const token = jwt.sign({ email: user.email }, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '1h' });
       res
-      .cookie('token', token, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'strict',
-      })
-      .send({ success: true })
+        .cookie('token', token, {
+          httpOnly: true,
+          secure: process.env.NODE_ENV === 'production',
+          sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'strict',
+        })
+        .send({ success: true });
     });
     app.post('/Logout', async(req,res)=>{
       res.clearCookie('token', {
