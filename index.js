@@ -97,12 +97,20 @@ async function run() {
 
     app.get("/Services/:id", async (req, res) => {
       const id = req.params.id;
-      const query = { _id: new ObjectId(id) };
-      const options = {
-        projection: { title: 1, price: 1, img: 1 },
-      };
-      const result = await serviceCollection.findOne(query, options);
-      res.send(result);
+      if (!ObjectId.isValid(id)) {
+        return res.status(400).send({ message: "Invalid service id" });
+      }
+      try {
+        const query = { _id: new ObjectId(id) };
+        const options = { projection: { title: 1, price: 1, img: 1 } };
+        const result = await serviceCollection.findOne(query, options);
+        if (!result) {
+          return res.status(404).send({ message: "Service not found" });
+        }
+        res.send(result);
+      } catch (error) {
+        res.status(500).send({ message: "Failed to load service" });
+      }
     });
 
 
