@@ -114,18 +114,17 @@ async function run() {
     });
 
 
-    app.get("/Booking", tokenVerify, async (req,res) => {
-      console.log('token',req.cookies.token)
-      console.log('user in the valid token',req.user);
-      if(req.query.email !== req.user.email){
-        return res.status(403).send({message:'forbidden access'})
+    app.get("/Booking", tokenVerify, async (req, res) => {
+      if (req.query.email !== req.user.email) {
+        return res.status(403).send({ message: "forbidden access" });
       }
-      let query = {};
-      if (req.query?.email) {
-        query = { customerEmail: req.query.email };
+      try {
+        const query = req.query?.email ? { customerEmail: req.query.email } : {};
+        const result = await bookingCollection.find(query).toArray();
+        res.send(result);
+      } catch (error) {
+        res.status(500).send({ message: "Failed to load bookings" });
       }
-      const result = await bookingCollection.find(query).toArray();
-      res.send(result);
     });
 
     app.post("/Booking", async (req, res) => {
