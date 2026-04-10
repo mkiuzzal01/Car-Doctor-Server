@@ -129,8 +129,15 @@ async function run() {
 
     app.post("/Booking", async (req, res) => {
       const bookingInfo = req.body;
-      const result = await bookingCollection.insertOne(bookingInfo);
-      res.send(result);
+      if (!bookingInfo || !bookingInfo.customerEmail || !bookingInfo.serviceName) {
+        return res.status(400).send({ message: "customerEmail and serviceName are required" });
+      }
+      try {
+        const result = await bookingCollection.insertOne(bookingInfo);
+        res.send(result);
+      } catch (error) {
+        res.status(500).send({ message: "Failed to create booking" });
+      }
     });
 
     app.patch("/Booking/:id", async (req, res) => {
