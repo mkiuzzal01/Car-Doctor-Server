@@ -142,15 +142,22 @@ async function run() {
 
     app.patch("/Booking/:id", async (req, res) => {
       const id = req.params.id;
-      const filter = { _id: new ObjectId(id) };
-      const updatedBooking = req.body;
-      const updateDoc = {
-        $set: {
-          status: updatedBooking.status,
-        },
-      };
-      const result = await bookingCollection.updateOne(filter, updateDoc);
-      res.send(result);
+      if (!ObjectId.isValid(id)) {
+        return res.status(400).send({ message: "Invalid booking id" });
+      }
+      const { status } = req.body || {};
+      if (!status) {
+        return res.status(400).send({ message: "Booking status is required" });
+      }
+      try {
+        const result = await bookingCollection.updateOne(
+          { _id: new ObjectId(id) },
+          { $set: { status: String(status) } }
+        );
+        res.send(result);
+      } catch (error) {
+        res.status(500).send({ message: "Failed to update booking" });
+      }
     });
 
     app.delete("/Booking/:id", async (req, res) => {
