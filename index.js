@@ -162,9 +162,15 @@ async function run() {
 
     app.delete("/Booking/:id", async (req, res) => {
       const id = req.params.id;
-      const query = { _id: new ObjectId(id) };
-      const result = await bookingCollection.deleteOne(query);
-      res.send(result);
+      if (!ObjectId.isValid(id)) {
+        return res.status(400).send({ message: "Invalid booking id" });
+      }
+      try {
+        const result = await bookingCollection.deleteOne({ _id: new ObjectId(id) });
+        res.send(result);
+      } catch (error) {
+        res.status(500).send({ message: "Failed to delete booking" });
+      }
     });
 
     // Send a ping to confirm a successful connection
