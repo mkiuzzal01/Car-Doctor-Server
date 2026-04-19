@@ -185,6 +185,10 @@ async function run() {
 }
 run().catch(console.dir);
 
+app.get("/health", (req, res) => {
+  res.send({ status: "ok", service: "car-doctor-server" });
+});
+
 app.get("/", (req, res) => {
   res.send("Doctor-server is running");
 });
