@@ -194,5 +194,5 @@ app.get("/", (req, res) => {
 });
 
 app.listen(port, () => {
-  console.log(`card doctor server in running on the ${port}`);
+  console.log(`Car-Doctor server is running on port: ${port}`);
 });
